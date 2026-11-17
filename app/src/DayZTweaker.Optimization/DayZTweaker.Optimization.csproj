@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DayZTweaker.Core\DayZTweaker.Core.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Steam\DayZTweaker.Steam.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="9.0.0" />
+    <!-- Live CPU/GPU/RAM sensors (temperatures, load, clocks). Needs admin +
+         loads a kernel driver on first use; may be flagged by antivirus. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.4" />
+  </ItemGroup>
+
+</Project>

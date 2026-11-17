@@ -1,0 +1,58 @@
+/* Shared material for app panels and floating surfaces; loaded after component styles. */
+.modal-back{background:var(--popup-scrim)}
+.info[data-tip]:is(:hover,:focus-visible)::after{background:var(--surface-solid)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .info[data-tip]:is(:hover,:focus-visible)::after{
+    background:var(--popup-glass);background-image:var(--glass-grad);
+    backdrop-filter:var(--popup-filter);-webkit-backdrop-filter:var(--popup-filter);
+  }
+  .info[data-tip]:is(:hover,:focus-visible)::before{background:var(--popup-glass)}
+}
+@media(prefers-reduced-transparency:reduce){
+  :root:not([data-popup-glass="true"]) .info[data-tip]:is(:hover,:focus-visible)::after,
+  :root:not([data-popup-glass="true"]) .info[data-tip]:is(:hover,:focus-visible)::before{
+    background:var(--surface-solid);backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+@media(forced-colors:active){
+  .info[data-tip]:is(:hover,:focus-visible)::after,.info[data-tip]:is(:hover,:focus-visible)::before{
+    background:Canvas;color:CanvasText;border-color:CanvasText;backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+:is(.modal,.dd-pop,.opt-tooltip,.toast,.app-sidebar){
+  background:var(--surface-solid);
+  border-color:var(--line);
+  box-shadow:var(--shadow-2);
+}
+:is(.card,.panel,.suite-card,.settings-card,.bpanel,#binds .bpanel,.mcard,.home-hero,.home-metric,.home-categories,.home-shortcut,.home-session,.tile,.lo-box,.opt-apply-panel,.opt-presets-panel,.suite-memory-summary,#maintenanceContent){background:var(--surface-solid)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :is(.modal,.dd-pop,.opt-tooltip,.toast,.app-sidebar,.kbtip,.card,.panel,.suite-card,.settings-card,.bpanel,#binds .bpanel,.mcard,.home-hero,.home-metric,.home-categories,.home-shortcut,.home-session,.tile,.lo-box,.opt-apply-panel,.opt-presets-panel,.suite-memory-summary,#maintenanceContent){
+    background:var(--popup-glass);
+    background-image:var(--glass-grad);
+    backdrop-filter:var(--popup-filter);
+    -webkit-backdrop-filter:var(--popup-filter);
+  }
+  /* Матовый фон затемнения: весь задник размывается равномерно, фоновые карточки не просвечивают светлыми квадратами. */
+  .modal-back{backdrop-filter:var(--popup-filter);-webkit-backdrop-filter:var(--popup-filter)}
+}
+/* Explicit app glass opt-in takes precedence over reduced OS transparency. */
+@media(prefers-reduced-transparency:reduce){
+  :root:not([data-popup-glass="true"]) :is(.modal,.dd-pop,.opt-tooltip,.toast,.app-sidebar,.kbtip,.card,.panel,.suite-card,.settings-card,.bpanel,#binds .bpanel,.mcard,.home-hero,.home-metric,.home-categories,.home-shortcut,.home-session,.tile,.lo-box,.opt-apply-panel,.opt-presets-panel,.suite-memory-summary,#maintenanceContent){
+    background:var(--surface-solid);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  /* Без «стекла»: затемнение сплошное и более тёмное, без размытия. */
+  :root:not([data-popup-glass="true"]) .modal-back{background:var(--scrim);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(forced-colors:active){
+  :is(.modal,.dd-pop,.opt-tooltip,.toast,.app-sidebar,.kbtip,.card,.panel,.suite-card,.settings-card,.bpanel,#binds .bpanel,.mcard,.home-hero,.home-metric,.home-categories,.home-shortcut,.home-session,.tile,.lo-box,.opt-apply-panel,.opt-presets-panel,.suite-memory-summary,#maintenanceContent){
+    background:Canvas;
+    color:CanvasText;
+    border-color:CanvasText;
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  .modal-back{backdrop-filter:none;-webkit-backdrop-filter:none}
+}

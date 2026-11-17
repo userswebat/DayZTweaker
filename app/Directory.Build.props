@@ -1,0 +1,13 @@
+<Project>
+
+  <!-- Shared build settings for every project in the solution. Individual
+       projects only declare what is specific to them (TargetFramework, WPF,
+       output type, package references). -->
+  <PropertyGroup>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

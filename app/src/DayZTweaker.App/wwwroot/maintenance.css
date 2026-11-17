@@ -1,0 +1,16 @@
+/* Обслуживание: общие стили страницы. */
+#maintenance .page-head{margin-bottom:var(--sp-16);gap:var(--sp-12)}
+/* Обслуживание: подменю слева липкое (navigation-menu.css), содержимое - в потоке страницы */
+#maintenance .maintenance-layout{display:grid;min-height:0}
+#maintenanceSide{display:flex;flex-direction:column;gap:var(--sp-6)}
+#maintenanceSide svg{width:18px;height:18px}
+#maintenance .opt-layout{flex:none;overflow:visible}
+#maintenanceContent{display:block;overflow:visible;min-width:0;min-height:0;padding:var(--sp-16);background:var(--surface-1);border:1px solid var(--line-soft);border-radius:var(--r-md);
+  backdrop-filter:var(--blur-1);-webkit-backdrop-filter:var(--blur-1)}
+#maintenanceContent .opt-section{display:block;min-height:0}
+#maintenanceContent .opt-section>*+*{margin-top:var(--sp-16)}
+#maintenanceContent .opt-scroll{display:block;min-height:0;overflow:visible;padding-right:0}
+#maintenanceContent .opt-bar{display:flex;gap:var(--sp-8);align-items:center}
+#maintenanceContent .card{background:transparent;backdrop-filter:var(--blur-0);-webkit-backdrop-filter:var(--blur-0)}
+#maintenanceContent .optblock-title{margin:var(--sp-24) 0 var(--sp-8)}
+#maintenanceContent .optblock-title:first-child{margin-top:0}

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DayZTweaker.App/DayZTweaker.App.csproj" />
+    <Project Path="src/DayZTweaker.Core/DayZTweaker.Core.csproj" />
+    <Project Path="src/DayZTweaker.Steam/DayZTweaker.Steam.csproj" />
+    <Project Path="src/DayZTweaker.Optimization/DayZTweaker.Optimization.csproj" />
+    <Project Path="src/DayZTweaker.Profile/DayZTweaker.Profile.csproj" />
+    <Project Path="src/DayZTweaker.Benchmark/DayZTweaker.Benchmark.csproj" />
+    <Project Path="src/DayZTweaker.Services/DayZTweaker.Services.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DayZTweaker.Tests/DayZTweaker.Tests.csproj" />
+  </Folder>
+</Solution>

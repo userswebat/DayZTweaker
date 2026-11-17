@@ -1,0 +1,186 @@
+[hidden]{display:none!important}
+/* Раздел 12.4: прокручивается только страница; вложенная прокрутка - таблицы процессов и приложений, список файлов очистки. */
+.suite-page .page-head{margin-bottom:var(--sp-16)}
+/* Заголовок и действия страницы - в одну строку: кнопки справа, а не под подзаголовком */
+#network .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-12)}
+#network .page-head>div:first-child{min-width:0;flex:1 1 240px}
+#network .page-head>.bbtn{flex:none}
+.suite-toolbar>.note{margin:0}
+.suite-toolbar .note.demo{padding:var(--sp-4) var(--sp-8)}
+.suite-scroll{min-width:0;padding:var(--sp-2) 0 var(--sp-24)}
+.suite-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-8);margin-bottom:var(--sp-16)}
+.suite-toolbar>input[type=search]{flex:1;min-width:160px;max-width:320px}
+.suite-toolbar>.dd{flex:0 1 auto}
+#suiteAdapter+.dd{min-width:0;max-width:100%}
+#suiteAdapter+.dd.is-open .dd-trigger{border-color:var(--line-strong)}
+#suiteAdapter+.dd.is-open .dd-trigger:focus-visible{border-color:var(--focus)}
+.suite-toolbar h2{flex:1;margin:0}
+/* Горизонтальные вкладки (Сеть) - липкие, сплошной фон, чтобы текст под ними не просвечивал */
+.suite-tabs{position:sticky;top:0;z-index:3;display:flex;gap:var(--sp-4);align-items:center;flex-wrap:wrap;margin:0 0 var(--sp-16);padding:var(--sp-8) 0;
+  border-bottom:1px solid var(--line-soft)}
+#networkMenu.suite-tabs{margin-bottom:var(--sp-16)}
+/* Карточка верхнего уровня; внутри панели - вложенный уровень без стекла */
+.suite-card{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--sp-16);background:var(--surface-1);min-width:0;
+  backdrop-filter:var(--blur-1);-webkit-backdrop-filter:var(--blur-1)}
+.opt-main .suite-card,.settings-card .suite-card,#maintenanceContent .suite-card{background:var(--surface-2);backdrop-filter:var(--blur-0);-webkit-backdrop-filter:var(--blur-0)}
+.suite-card h2,.suite-card h3{font-size:var(--fs-lg);margin:0 0 var(--sp-8)}
+.suite-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-8)}
+.suite-card-head>:first-child{min-width:0;overflow-wrap:anywhere}
+.suite-card-head .status{flex:none;margin-top:var(--sp-2)}
+.suite-adapter-name{display:flex;align-items:center;gap:var(--sp-8)}
+.suite-adapter-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.suite-adapter-dot[data-status="applied"]{background:var(--ok)}
+.suite-big{display:block;font-size:var(--fs-num);line-height:32px;font-weight:700}
+.suite-link{margin-top:var(--sp-16)}
+.suite-link svg{width:16px;height:16px}
+.suite-reason{font-size:var(--fs-sm);color:var(--warn);margin:0 0 var(--sp-12)}
+.suite-task{margin:0 0 var(--sp-12)}
+.suite-skeleton{display:grid;gap:var(--sp-16);padding:var(--sp-8) 0}
+.suite-skel-row{display:grid;gap:var(--sp-8)}
+.suite-skel-row .skeleton:first-child{width:38%}
+.suite-skel-row .skeleton:last-child{width:72%}
+.suite-page .empty,.suite-page .state-error,#maintenanceContent .empty,#maintenanceContent .state-error,#stats .empty,#stats .state-error{padding:var(--sp-32) var(--sp-16)}
+.suite-card p{font-size:var(--fs-sm);line-height:1.5;margin:var(--sp-8) 0;overflow-wrap:anywhere}
+.suite-stack{display:grid;gap:var(--sp-12)}
+.suite-definition{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--sp-12);font-size:var(--fs-md)}
+.suite-definition dt{color:var(--muted)}
+.suite-definition dd{margin:0;overflow-wrap:anywhere}
+.suite-dns-row{display:flex;align-items:center;gap:var(--sp-16)}
+.suite-dns-row>.suite-dns-name{flex:1;min-width:0}
+.suite-dns-row h3{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-8)}
+.suite-dns-row p{margin:0}
+.suite-dns-ms{text-align:right;flex:none}
+.suite-dns-ms b{display:block;font-size:var(--fs-xl);font-weight:600}
+.suite-dns-row small{display:block;color:var(--muted);font-size:var(--fs-xs)}
+.suite-dns-row .bbtn{flex:none}
+/* Таблицы: без вложенной прокрутки; процессы и приложения - .is-scroll (max-height 12.4, липкая шапка) */
+.suite-table{border-collapse:collapse;width:100%;min-width:480px;font-size:var(--fs-sm);text-align:left;table-layout:fixed}
+.suite-table-wrap{overflow-x:auto;max-width:100%}
+.suite-table-wrap.is-scroll{max-height:min(calc(60vh / var(--z,1)),560px);overflow:auto;overscroll-behavior:contain}
+.suite-table th{color:var(--muted);font-weight:600;overflow-wrap:break-word;overflow:visible;text-overflow:clip;white-space:normal}
+/* Процессы: шесть колонок, действия сразу после памяти. */
+.suite-table.is-proc th:nth-child(1){width:22%}.suite-table.is-proc th:nth-child(2){width:10%}.suite-table.is-proc th:nth-child(3){width:17%}.suite-table.is-proc th:nth-child(4){width:11%}.suite-table.is-proc th:nth-child(5){width:16%}.suite-table.is-proc th:nth-child(6){width:24%}
+.suite-table-wrap.is-scroll th{position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line-soft)}
+.suite-table th.num{text-align:right}
+.suite-table td.num{text-align:right;white-space:nowrap}
+/* Пользовательские данные (имена процессов, издатели) - с обрезкой и полным текстом в title */
+.suite-table td.suite-clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+.suite-table th,.suite-table td{padding:var(--sp-8);border-bottom:1px solid var(--line-soft);overflow-wrap:anywhere;vertical-align:top}
+.suite-table th:first-child{width:25%}
+.suite-table td:first-child{font-weight:600}
+.suite-table tr:last-child td{border-bottom:0}
+.suite-memory-summary{display:flex;flex-wrap:wrap;gap:var(--sp-24);align-items:center;padding:var(--sp-16);border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--surface-1);margin-bottom:var(--sp-24);
+  backdrop-filter:var(--blur-1);-webkit-backdrop-filter:var(--blur-1)}
+.opt-main .suite-memory-summary{background:var(--surface-2);backdrop-filter:var(--blur-0);-webkit-backdrop-filter:var(--blur-0)}
+.suite-dial{width:145px;height:145px;border-radius:50%;flex:none;background:conic-gradient(var(--accent) calc(var(--percent)*1%),var(--surface-3) 0);display:grid;place-items:center;position:relative}
+.suite-dial::before{content:"";position:absolute;inset:7px;background:var(--bg);border-radius:50%}
+.suite-dial.empty{background:var(--surface-3)}
+/* Исключение типографики: крупное число в кольце использует --fs-num */
+.suite-dial b{position:relative;font-size:var(--fs-num);font-weight:700}
+.suite-dial small{font-size:var(--fs-xl);font-weight:500}
+.suite-memory-copy{min-width:200px;flex:1 1 240px}
+.suite-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-12);color:var(--muted);font-size:var(--fs-xs)}
+.suite-memory-actions{margin-top:var(--sp-16)}
+/* Вкладка «Процессы»: действия по строке */
+.proc-act-col{width:1%}
+.proc-actions{white-space:nowrap;text-align:right}
+.proc-iconbtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;margin-left:var(--sp-2);border:1px solid var(--line-soft);border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);cursor:pointer}
+.proc-iconbtn:hover{color:var(--text);border-color:var(--line)}
+.proc-iconbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.proc-iconbtn svg{width:16px;height:16px}
+.proc-iconbtn.danger:hover{color:var(--crit);border-color:var(--crit-line)}
+#suiteProcessList tr.is-game>td{background:var(--accent-weak)}
+.suite-metrics b{display:block;font-size:var(--fs-xl);font-weight:600;margin-top:var(--sp-4);color:var(--text)}
+/* Спарклайн - не акцентом (12.2); рисуется только по реальным замерам */
+.suite-history{height:48px;width:100%;display:block;margin:var(--sp-12) 0;color:var(--muted)}
+.suite-history polyline{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.suite-history-empty{margin:var(--sp-12) 0;font-size:var(--fs-xs);color:var(--faint)}
+.suite-memory-copy .muted{font-size:var(--fs-xs);line-height:1.5}
+/* Очистка: карточки категорий без собственной прокрутки, сетка из 2 колонок */
+.suite-clean-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-16)}
+.suite-check{display:flex;align-items:center;gap:var(--sp-8);font-size:var(--fs-md);cursor:pointer}
+.suite-check input{width:16px;height:16px;accent-color:var(--accent)}
+/* Допустимая вложенная прокрутка (12.4): список файлов категории */
+.suite-file-list{max-height:200px;overflow:auto;overscroll-behavior:contain;padding-left:var(--sp-16);font-size:var(--fs-xs);line-height:1.6;user-select:text;overflow-wrap:anywhere}
+.suite-card details{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-8)}
+.suite-card summary{cursor:pointer}
+.suite-opt-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);margin-bottom:var(--sp-12)}
+.suite-opt-tools input{width:190px;min-width:130px}
+.suite-opt-tools input::placeholder{color:var(--faint)}
+/* Настройки: подменю слева (sticky из navigation-menu.css), панели в потоке страницы */
+.suite-settings-layout{min-height:0}
+.suite-settings-panes{min-width:0}
+.suite-settings-panes [data-settings-pane]{max-width:100%}
+.suite-settings-panes [data-settings-pane]>*+*{margin-top:var(--sp-16)}
+.suite-settings-panes .settings-card,.suite-settings-panes .suite-card{margin-bottom:0}
+.suite-settings-panes .settings-recovery{min-height:0}
+.suite-settings-panes .suite-card h2{margin-bottom:var(--sp-12)}
+/* Тема и язык - сегмент с aria-pressed; выбранный вариант - акцент (12.0) */
+.suite-theme-options{display:inline-flex;gap:var(--sp-2);padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);max-width:100%;overflow-x:auto}
+.suite-theme-options>.bbtn,.suite-theme-options [data-suite-theme],.suite-theme-options #suiteLanguageRu,.suite-theme-options #suiteLanguageEn{min-width:0;min-height:28px;border-color:transparent;background:transparent;color:var(--muted)}
+.suite-theme-options>.bbtn:hover,.suite-theme-options [data-suite-theme]:hover{color:var(--text);background:var(--surface-3)}
+.suite-theme-options>.bbtn.on,.suite-theme-options [data-suite-theme].on,.suite-theme-options #suiteLanguageRu.on,.suite-theme-options #suiteLanguageEn.on,
+.suite-theme-options>.bbtn[aria-pressed="true"]{border-color:var(--accent-line);background:var(--accent-weak);color:var(--accent-text)}
+/* Запасной вид, пока язык не обёрнут в сегмент */
+#suiteLanguageRu.on,#suiteLanguageEn.on{border-color:var(--accent-line);background:var(--accent-weak);color:var(--accent-text)}
+/* Мониторинг: страница прокручивается целиком, вложенного скроллера нет */
+#stats .opt-layout{flex:none;overflow:visible}
+#stats.stats-single .navigation-layout{grid-template-columns:minmax(0,1fr)}
+#stats .opt-main{overflow:visible;padding-right:0}
+/* Только процессы занимают оставшуюся высоту; demo остаётся над скроллером. */
+#stats.stats-processes.active{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+#stats.stats-processes>.page-head{flex:none}
+#stats.stats-processes>.opt-layout{flex:1;min-height:0;overflow:hidden;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+#stats.stats-processes .opt-main{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#stats.stats-processes #statsProcessesView{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+#stats.stats-processes #suiteProcessList{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+#suiteProcessList>.note.demo{flex:none}
+#stats.stats-processes #suiteProcessList>.suite-table-wrap.is-scroll{flex:1;min-height:0;max-height:none;overflow:auto}
+#suiteProcessList .suite-table.is-proc{min-width:640px}
+/* Прозрачная шапка уходит вместе со строками, исключая наложение текста. */
+#suiteProcessList .suite-table th{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#suiteProcessList .proc-actions{text-align:left}
+#suiteProcessList .proc-action-group{display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:var(--sp-8)}
+#suiteProcessList .proc-iconbtn{flex:none;margin-left:0}
+#statsMemoryView>.suite-toolbar{margin-bottom:var(--sp-8)}
+/* Обслуживание · Память: описание под заголовком, плоская сводка (без «окна в окне»), кнопки под метриками */
+.suite-memory-note{margin:0 0 var(--sp-16);font-size:var(--fs-sm);line-height:1.5;max-width:72ch}
+#suiteMemoryContent .suite-memory-summary{border:0;background:transparent;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:var(--sp-20)}
+#suiteMemoryContent .suite-metrics{display:flex;flex-wrap:wrap;gap:var(--sp-24);grid-template-columns:none}
+#suiteMemoryContent .suite-metrics>div{flex:none}
+#suiteMemoryContent .suite-memory-actions{margin:var(--sp-16) 0 0}
+/* Наборы: своя прокрутка (окно не скроллится), разворачивание, прозрачная шапка */
+.suite-sets-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);margin-bottom:var(--sp-12)}
+.suite-sets-head h2{margin:0}
+.suite-sets-toggle{flex:none}
+#suiteMemoryContent .suite-table-wrap{max-height:clamp(200px,32vh,320px);overflow:auto;overscroll-behavior:contain}
+#suiteMemoryContent .suite-sets.is-expanded .suite-table-wrap{max-height:clamp(320px,52vh,560px)}
+#suiteMemoryContent .suite-table th{position:static;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:950px){
+ .suite-memory-summary{align-items:flex-start}
+ .suite-metrics b{font-size:var(--fs-lg)}
+ .suite-dns-row{gap:var(--sp-12)}
+}
+/* Переломы по ширине области страницы (main{container:page/inline-size}, задаёт app.css) */
+@container page (max-width:759px){
+ .suite-clean-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #stats.stats-processes>.opt-layout{grid-template-rows:auto minmax(0,1fr)}
+}
+@media(max-width:850px){
+ .suite-clean-grid{grid-template-columns:1fr}
+}
+
+/* Удаление записи автозагрузки и схемы питания - danger-ghost (разметка строк строит app.js) */
+#maintenanceContent .su-del,#maintenanceContent .pw-del{color:var(--crit)}
+#maintenanceContent .su-del:hover,#maintenanceContent .pw-del:hover{background:var(--crit-weak);color:var(--crit)}
+#maintenanceContent .su-del:disabled,#maintenanceContent .pw-del:disabled{color:var(--text-disabled)}
+#optCleanView .suite-toolbar #suiteCleanSelection{flex:1 1 200px;min-width:0;font-size:var(--fs-sm)}
+/* Очистка: панель действий липкая внизу, «Будет удалено X / N файлов» - в её статусе */
+#optCleanView .action-bar{position:sticky;bottom:0;z-index:2;margin:var(--sp-16) calc(-1*var(--sp-16)) calc(-1*var(--sp-16));padding:var(--sp-12) var(--sp-16);border-top:1px solid var(--line-soft);border-radius:0 0 var(--r-md) var(--r-md)}
+
+/* Липкие панели - сплошной фон --surface-solid, чтобы текст под ними не просвечивал */
+.suite-tabs,.suite-table th,#optCleanView .action-bar{background:var(--surface-solid)}
+/* Команда автозагрузки: полная непрозрачность, контраст >= 4.5:1 в обеих темах */
+#optStartupView .su-cmd{opacity:1;color:var(--muted)}

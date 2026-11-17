@@ -1,0 +1,12 @@
+.navigation-active-indicator{position:absolute;left:0;top:0;z-index:0;pointer-events:none;background:var(--surface-3);border-radius:var(--r-sm);transform-origin:top left}
+.navigation-active-indicator.is-ready{transition:transform var(--dur-2) var(--ease-out)}
+.navigation-active-indicator::before{content:"";position:absolute;left:0;top:50%;width:3px;height:18px;margin-top:-9px;background:var(--accent);border-radius:0 var(--r-xs) var(--r-xs) 0}
+#mainSidebar[data-active-motion] .navigation-item{z-index:1}
+#mainSidebar[data-active-motion] .navigation-item[aria-current="page"],#mainSidebar[data-active-motion] .navigation-item[aria-current="page"]:hover{background:transparent}
+#mainSidebar[data-active-motion] .navigation-item[aria-current="page"]::before{display:none}
+#optSide[data-active-motion]{position:relative;isolation:isolate}
+#optSide[data-active-motion] .navigation-item{z-index:1}
+#optSide[data-active-motion] .navigation-item[aria-current="page"],#optSide[data-active-motion] .navigation-item[aria-current="page"]:hover{background:transparent}
+#optSide[data-active-motion] .navigation-item[aria-current="page"]::before{display:none}
+#optSide .navigation-active-indicator::before{top:6px;bottom:6px;height:auto;margin-top:0;border-radius:var(--r-xs)}
+@media(prefers-reduced-motion:reduce){.navigation-active-indicator.is-ready{transition:none}}

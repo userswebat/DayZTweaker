@@ -1,0 +1,142 @@
+/* The only navigation skin. Pages supply items/state, never menu-specific skins.
+   Sidebar: always 208px wide, absolutely positioned. The rail is the same box clipped to 56px
+   (clip-path), so opening it never reflows the page. States (set by navigation-app.js):
+   rail (default) · open (hover/keyboard focus, over the content, data-look="panel") · drawer (<=760px). */
+:root{--navigation-height:36px;--navigation-icon:20px;--navigation-gap:var(--sp-4);--navigation-font:var(--fs-sm);--navigation-column:184px;--nav-rail:56px;--nav-panel:208px;
+  --page-h:calc(100vh / var(--z) - var(--topbar-h) - var(--sp-32) - var(--sp-12))}
+@media(min-width:1165px){:root{--navigation-column:200px}}
+
+.navigation-menu{display:flex;flex-direction:column;gap:var(--navigation-gap);min-width:0;margin:0;padding:0;border:0;background:transparent;flex:none}
+.navigation-menu[data-orientation="horizontal"]{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:var(--sp-2)}
+.navigation-menu[data-orientation="horizontal"] .navigation-item{width:auto;flex:none}
+.navigation-group{display:flex;flex-direction:column;gap:var(--navigation-gap);border-top:1px solid var(--line-soft);padding-top:var(--sp-6);margin-top:var(--sp-4)}
+.navigation-menu--section>.navigation-group:first-child{border-top:0;padding-top:0;margin-top:0}
+.navigation-group-label{font-size:var(--fs-xs);line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding:0 var(--sp-8)}
+
+.navigation-item{position:relative;display:flex;align-items:center;gap:var(--sp-8);flex:none;width:100%;min-height:var(--navigation-height);padding:var(--sp-4) var(--sp-8);border:0;border-radius:var(--r-sm);background:transparent;color:var(--muted);font:600 var(--navigation-font)/1.3 var(--font-ui);text-align:left;cursor:pointer;box-shadow:none;transition:background var(--dur-1),color var(--dur-1)}
+.navigation-item:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.navigation-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.navigation-item:disabled{color:var(--text-disabled);cursor:default}
+.navigation-item[aria-busy="true"]{cursor:progress}
+.navigation-item[aria-busy="true"] .navigation-icon{opacity:.55}
+/* Current item (12.3): accent bar and accent icon; the text stays neutral. */
+.navigation-item[aria-current="page"],.navigation-item[aria-current="page"]:hover:not(:disabled){color:var(--text)}
+.navigation-item[aria-current="page"] .navigation-icon{color:var(--accent-text)}
+.navigation-item[aria-current="page"]::before{content:"";position:absolute;left:0;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:0 var(--r-xs) var(--r-xs) 0;background:var(--accent)}
+.navigation-menu--primary .navigation-item[aria-current="page"],.navigation-menu--primary .navigation-item[aria-current="page"]:hover:not(:disabled){background:var(--surface-3)}
+/* Vertical sub-menu: lighter fill, 2px bar over the full row height. */
+.navigation-menu--section .navigation-item[aria-current="page"],.navigation-menu--section .navigation-item[aria-current="page"]:hover:not(:disabled){background:var(--surface-2)}
+.navigation-menu--section .navigation-item[aria-current="page"]::before{top:var(--sp-6);bottom:var(--sp-6);height:auto;width:2px;margin-top:0;border-radius:var(--r-xs)}
+/* Horizontal tabs: 2px accent underline; they stay under the top edge of the page while it scrolls. */
+.navigation-menu[data-orientation="horizontal"]{position:sticky;top:0;z-index:5;background:var(--surface-solid)}
+#networkMenu.navigation-menu{background:transparent}
+.navigation-menu[data-orientation="horizontal"] .navigation-item{min-height:32px;padding:0 var(--sp-12);border-radius:var(--r-xs)}
+.navigation-menu[data-orientation="horizontal"] .navigation-item[aria-current="page"],.navigation-menu[data-orientation="horizontal"] .navigation-item[aria-current="page"]:hover:not(:disabled){background:transparent}
+.navigation-menu[data-orientation="horizontal"] .navigation-item[aria-current="page"]::before{left:var(--sp-8);right:var(--sp-8);top:auto;bottom:0;width:auto;height:2px;margin-top:0;border-radius:var(--r-xs)}
+.navigation-menu[data-orientation="horizontal"] .navigation-label{white-space:nowrap}
+
+.navigation-icon{display:grid;place-items:center;flex:none;width:var(--navigation-icon);height:var(--navigation-icon);color:inherit}
+.navigation-icon svg{width:100%;height:100%;display:block}
+.navigation-content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-6);row-gap:var(--sp-2);flex:1;min-width:0}
+/* Long (RU) labels wrap instead of being cut off. */
+.navigation-label{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.navigation-counter,.opt-category-counter{font-size:var(--fs-xs);line-height:16px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.navigation-progress{grid-column:1/-1;display:block;height:2px;background:var(--line-soft);overflow:hidden;border-radius:var(--r-xs)}
+.navigation-progress>span{display:block;height:100%;background:var(--accent)}
+
+/* ---- Sidebar ---- */
+.app{--nav-w:var(--nav-rail);padding-left:var(--nav-w)}
+.app-sidebar{position:absolute;inset:0 auto 0 0;z-index:30;width:var(--nav-panel);padding:var(--sp-8);display:flex;flex-direction:column;gap:var(--sp-8);background:var(--sidebar);border-right:1px solid var(--line-soft);overflow:hidden;
+  clip-path:inset(0 calc(var(--nav-panel) - var(--nav-rail)) 0 0);box-shadow:var(--shadow-2);
+  will-change:clip-path;transition:clip-path var(--dur-nav-close) var(--ease-nav) var(--dur-nav-label-out)}
+/* Open over the content: the clip widens (negative inset leaves room for the shadow). */
+.app-sidebar[data-look="panel"]{clip-path:inset(0 -48px 0 0);transition-duration:var(--dur-nav-open);transition-delay:0s}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex:none}
+.app-sidebar .sidebar-brand{height:32px;flex:none;gap:var(--sp-8);padding-left:var(--sp-8);min-width:0}
+.app-sidebar .sidebar-brand>.nav-icon{width:24px;flex:none;display:grid;place-items:center}
+.app-sidebar .sidebar-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.app-sidebar .sidebar-footer{position:relative;flex:none;padding-top:var(--sp-6);border-top:1px solid transparent;display:flex;flex-direction:column;gap:var(--sp-4)}
+.sidebar-version{padding:0 var(--sp-8) 0 10px;font-size:var(--fs-xs);line-height:16px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.sidebar-version:empty{display:none}
+/* Icons are centred on x=28 in every state: sidebar padding 8 + item padding-left 10 + half the 20px icon. */
+.app-sidebar .navigation-item{padding-left:10px}
+/* A fixed heading row overlays its rail separator. Neither state changes the items' vertical positions.
+   The group's aria-label supplies the accessible heading even while its visual copy is transparent. */
+.app-sidebar .navigation-group{position:relative;border:0;padding-top:0}
+.app-sidebar .navigation-group-label{display:flex;align-items:center;flex:none;height:16px;line-height:16px;white-space:nowrap}
+.app-sidebar .navigation-group::before{content:"";position:absolute;left:10px;top:8px;width:20px;height:1px;background:var(--line-soft);pointer-events:none;
+  opacity:1;transform:scaleX(1);transition:opacity var(--dur-nav-label-in) var(--ease-nav),transform var(--dur-nav-label-in) var(--ease-nav)}
+.app-sidebar .sidebar-footer::before{content:"";position:absolute;left:10px;top:-1px;width:20px;height:1px;background:var(--line-soft);pointer-events:none;
+  opacity:1;transform:scaleX(1);transition:opacity var(--dur-nav-label-in) var(--ease-nav),transform var(--dur-nav-label-in) var(--ease-nav)}
+.app-sidebar[data-look="panel"] .navigation-group::before,.app-sidebar[data-look="panel"] .sidebar-footer::before{opacity:0;transform:scaleX(0);transition-duration:var(--dur-nav-label-out)}
+/* Full-width text never rewraps during reveal. Fade it out before the clip starts closing. */
+.app-sidebar .nav-label,.app-sidebar .sidebar-version{opacity:0;transform:translateX(calc(var(--sp-4) * -1));
+  transition:opacity var(--dur-nav-label-out) var(--ease-nav),transform var(--dur-nav-label-out) var(--ease-nav)}
+.app-sidebar[data-look="panel"] .nav-label,.app-sidebar[data-look="panel"] .sidebar-version{opacity:1;transform:translateX(0);
+  transition-duration:var(--dur-nav-label-in);transition-delay:var(--dur-nav-label-delay)}
+/* A light scrim stays below the sidebar and never takes pointer events from the content or hysteresis strip. */
+.navigation-scrim{position:absolute;inset:0 0 0 var(--nav-rail);z-index:28;background:var(--scrim);opacity:0;pointer-events:none;
+  transition:opacity var(--dur-nav-close) var(--ease-nav)}
+.app[data-nav-open="true"] .navigation-scrim{opacity:.2;transition-duration:var(--dur-nav-open)}
+/* Invisible strip next to the open sidebar: the pointer inside it still counts as "inside" (hysteresis, 12.3). */
+.nav-zone{position:absolute;top:0;bottom:0;left:var(--nav-panel);width:24px;z-index:29;display:none}
+.app[data-nav-open="true"] .nav-zone{display:block}
+
+/* Layer: the full menu opened over a narrow preview window (<=760px). */
+.navigation-backdrop{position:absolute;inset:0;z-index:39;background:var(--scrim)}
+.navigation-backdrop[hidden]{display:none}
+.app-sidebar[data-drawer-open="true"]{z-index:40;width:var(--nav-panel);background:var(--surface-raised);backdrop-filter:var(--blur-2);-webkit-backdrop-filter:var(--blur-2);border-radius:0 var(--r-lg) var(--r-lg) 0;box-shadow:var(--shadow-2);clip-path:none;animation:navLayerIn var(--dur-nav-open) var(--ease-nav) both}
+@keyframes navLayerIn{from{opacity:0;transform:translateX(calc(var(--sp-8) * -1))}to{opacity:1;transform:none}}
+
+.navigation-toggle{display:none;flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text);align-items:center;justify-content:center;font-size:var(--fs-xl);cursor:pointer}
+.navigation-toggle svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.navigation-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Page layout: sub-menu column + content. The column stays under the top edge of the page while the page scrolls. */
+.app .navigation-layout{display:grid;grid-template-columns:var(--navigation-column) minmax(0,1fr);gap:var(--sp-16);min-width:0;align-items:start}
+.navigation-layout>.opt-side,.navigation-layout>.navigation-menu{position:sticky;top:0;align-self:start;min-width:0;max-height:var(--page-h);overflow-y:auto;overflow-x:hidden}
+.navigation-layout>.opt-side{width:auto}
+.suite-opt-tools{justify-content:flex-end}
+.suite-opt-tools>.navigation-menu{min-width:0;flex:1}
+
+/* Short windows: the whole menu (9 items + 4 utility items + version) must fit without scrolling at 640px. */
+@media(max-height:759px){
+ :root{--navigation-height:32px}
+}
+@media(max-height:679px){
+ :root{--navigation-height:30px;--navigation-gap:var(--sp-2)}
+ .app-sidebar{padding-top:var(--sp-4);padding-bottom:var(--sp-4);gap:var(--sp-4)}
+ .app-sidebar .sidebar-brand{height:24px}
+ .navigation-group{padding-top:var(--sp-2);margin-top:0}
+ .navigation-group-label{line-height:var(--sp-12)}
+ .app-sidebar .sidebar-footer{padding-top:var(--sp-2);gap:var(--sp-2)}
+}
+
+/* <=760px (browser preview only; the WPF window is at least 1000px): no rail, the menu is only a layer. */
+@media(max-width:760px){
+ :root{--navigation-height:44px}
+ .app{--nav-w:0px;padding-left:0}
+ .app-sidebar{display:none;width:min(280px,85%);padding:var(--sp-8)}
+ .app-sidebar[data-drawer-open="true"]{display:flex;width:min(280px,85%)}
+ .app-sidebar .nav-label,.app-sidebar .sidebar-version{opacity:1;transform:none;transition:none}
+ .app-sidebar .navigation-group::before,.app-sidebar .sidebar-footer::before,.navigation-scrim{display:none}
+ .nav-zone{display:none!important}
+ .navigation-toggle{display:inline-flex}
+ .navigation-close{align-self:flex-end}
+ .app .navigation-layout{grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}
+ .navigation-layout>.opt-side,.navigation-layout>.navigation-menu{position:static;max-height:none;overflow:hidden}
+ .navigation-menu--section{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0}
+ .navigation-menu--section>.navigation-group{flex-direction:row;border-top:0;border-left:1px solid var(--line-soft);padding:0 0 0 var(--sp-6);margin:0 0 0 var(--sp-4)}
+ .navigation-menu--section>.navigation-group:first-child{border-left:0;padding-left:0;margin-left:0}
+ .navigation-menu--section .navigation-group-label{display:none}
+ .navigation-menu--section .navigation-item{width:auto;flex:none;max-width:260px}
+ .navigation-menu--section .navigation-label{white-space:nowrap}
+ .suite-opt-tools{flex-wrap:wrap}
+ .suite-opt-tools input{flex:1;width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .navigation-item{transition:none}
+ .app-sidebar,.app-sidebar[data-look="panel"],.navigation-scrim,.app[data-nav-open="true"] .navigation-scrim{transition:none}
+ .app-sidebar .nav-label,.app-sidebar .sidebar-version,.app-sidebar .navigation-group::before,.app-sidebar .sidebar-footer::before{transition:none;transform:none}
+ .app-sidebar[data-drawer-open="true"]{animation:none}
+}

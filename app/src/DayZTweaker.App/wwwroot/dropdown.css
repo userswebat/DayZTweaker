@@ -1,0 +1,57 @@
+/* Выпадающий список (ui-spec.md 12.5.1). Только токены app.css; полосы прокрутки - глобальное правило 12.4. */
+select[data-dd-enhanced]{display:none!important}
+.dd{position:relative;display:inline-block;min-width:140px;max-width:100%;vertical-align:middle}
+.dd-trigger{display:flex;align-items:center;gap:var(--sp-8);width:100%;min-height:32px;padding:var(--sp-6) var(--sp-8) var(--sp-6) 10px;
+  background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-sm);color:var(--text);
+  font:inherit;font-size:var(--fs-md);text-align:left;cursor:pointer;transition:border-color var(--dur-1)}
+.dd-trigger:hover{border-color:var(--muted)}
+.dd-trigger:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--focus)}
+.dd.is-open .dd-trigger{border-color:var(--focus)}
+.dd-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dd-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd.is-placeholder .dd-value{color:var(--muted)}
+.dd-chev{flex:none;display:grid;place-items:center;width:16px;height:16px;color:var(--muted);transition:transform var(--dur-1)}
+.dd-chev svg{width:16px;height:16px}
+.dd.is-open .dd-chev{transform:rotate(180deg)}
+.dd-spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--muted);animation:spin .8s linear infinite}
+.dd-trigger:disabled{color:var(--text-disabled);border-color:var(--line-soft);cursor:default}
+.dd-trigger:disabled .dd-chev{opacity:.4}
+.dd.is-busy .dd-trigger:disabled{color:var(--muted)}
+.dd-trigger[aria-invalid="true"]{border-color:var(--crit)}
+.dd-error{white-space:normal}
+/* Вариант «кнопка»: вид secondary-кнопки 2.1 */
+.dd--button{min-width:0}
+.dd--button .dd-trigger{width:auto;justify-content:center;font-weight:600;background:var(--surface-2);border-color:var(--line)}
+.dd--button .dd-trigger:hover{background:var(--surface-3);border-color:var(--line-strong)}
+.dd--button .dd-value{flex:0 1 auto}
+.dd--button.is-placeholder .dd-value{color:var(--text)}
+
+/* Слой: монтируется в .app, позиционируется скриптом (fixed) */
+.dd-pop{position:fixed;z-index:900;display:flex;flex-direction:column;box-sizing:border-box;padding:var(--sp-4);
+  background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-2);
+  opacity:0;transform:translateY(-4px);transition:opacity var(--dur-1),transform var(--dur-1)}
+.dd-pop[hidden]{display:none}
+.dd-pop[data-dir="up"]{transform:translateY(4px)}
+.dd-pop.is-open{opacity:1;transform:none}
+.dd-search{flex:none;width:100%;margin:0 0 var(--sp-4)}
+.dd-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.dd-opt{position:relative;min-height:32px;box-sizing:border-box;padding:6px 10px 6px 30px;border-radius:var(--r-sm);
+  font-size:var(--fs-md);line-height:1.35;color:var(--text);cursor:pointer;overflow-wrap:anywhere}
+.dd-opt.is-active,.dd-opt:hover{background:var(--surface-3)}
+.dd-label,.dd-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dd-sub{margin-top:var(--sp-2);font-size:var(--fs-xs);line-height:1.35;color:var(--muted)}
+.dd-check{position:absolute;left:8px;top:8px;width:16px;height:16px;color:var(--accent-text)}
+.dd-check svg{width:16px;height:16px;display:block}
+.dd-opt[aria-selected="true"] .dd-label{font-weight:600}
+.dd-opt[aria-disabled="true"]{color:var(--text-disabled);cursor:default}
+.dd-opt[aria-disabled="true"]:hover{background:transparent}
+.dd-opt[aria-disabled="true"] .dd-sub{color:var(--text-disabled)}
+.dd-empty{padding:var(--sp-12) 10px;font-size:var(--fs-sm);color:var(--muted)}
+.dd-empty[hidden]{display:none}
+.dd-note{flex:none;margin-top:var(--sp-4);padding:var(--sp-6) 10px 2px;border-top:1px solid var(--line-soft);font-size:var(--fs-xs);line-height:1.4;color:var(--faint)}
+.dd-note[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+  .dd-pop,.dd-pop[data-dir="up"]{transform:none;transition:opacity var(--dur-1)}
+  .dd-chev{transition:none}
+  .dd-spin{animation-duration:2s}
+}

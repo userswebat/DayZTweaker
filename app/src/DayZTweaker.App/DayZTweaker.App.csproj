@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>dt.ico</ApplicationIcon>
+    <AssemblyName>DayZTweaker</AssemblyName>
+    <RootNamespace>DayZTweaker.App</RootNamespace>
+    <Version>0.1.2</Version>
+    <FileVersion>0.1.2.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DayZTweaker.Core\DayZTweaker.Core.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Steam\DayZTweaker.Steam.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Optimization\DayZTweaker.Optimization.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Profile\DayZTweaker.Profile.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Benchmark\DayZTweaker.Benchmark.csproj" />
+    <ProjectReference Include="..\DayZTweaker.Services\DayZTweaker.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship the web frontend next to the exe so the virtual host can serve it. -->
+    <Content Include="wwwroot\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

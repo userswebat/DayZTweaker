@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-popup-glass="true">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DayZ Tweaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=20261116-clean-rows2">
+<link rel="stylesheet" href="dropdown.css?v=20261114-iter2">
+<link rel="stylesheet" href="binds.css?v=20261114-iter2">
+<link rel="stylesheet" href="maintenance.css?v=20261116-remove-hardware">
+<link rel="stylesheet" href="suite.css?v=20261117-process-layout">
+<link rel="stylesheet" href="navigation-menu.css?v=20261116-remove-hardware">
+<link rel="stylesheet" href="popup-glass.css?v=20261116-remove-hardware">
+<link rel="stylesheet" href="navigation-indicator.css?v=20261116-category-motion">
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <img src="brand.png" alt="" aria-hidden="true">
+    </div>
+    <div class="splash-prog">
+      <div class="splash-pct" id="splashPct" aria-hidden="true">0%</div>
+      <div class="splash-bar" role="progressbar" aria-label="Загрузка…" data-i18n-aria="common.loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="splashBar"></span></div>
+    </div>
+  </div>
+</div>
+<div class="app">
+
+  <div id="navBackdrop" class="navigation-backdrop" hidden aria-hidden="true"></div>
+  <div id="navScrim" class="navigation-scrim" aria-hidden="true"></div>
+  <aside class="app-sidebar" id="mainSidebar" aria-label="Разделы" data-i18n-aria="nav.aria">
+    <button id="navClose" class="navigation-toggle navigation-close" data-i18n-aria="navigation.close" aria-label="Закрыть меню">×</button>
+    <div class="sidebar-head">
+      <div class="brand sidebar-brand">
+        <span class="nav-icon"><img class="brand-mark" src="brand.png" alt="DayZ Tweaker" /></span>
+        <span class="brand-text nav-label">DayZ&nbsp;Tweaker</span>
+      </div>
+    </div>
+
+<nav id="mainMenu" class="sidebar-nav"></nav>
+    <div class="sidebar-footer"><nav id="utilityMenu" class="sidebar-utility"></nav><div class="sidebar-version num" id="navVersion"></div></div>
+  </aside>
+  <div class="nav-zone" id="navZone" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <button id="navToggle" class="navigation-toggle" aria-controls="mainSidebar" aria-expanded="false" data-i18n-aria="navigation.open" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="sp"></span>
+    <div class="winctls" id="winctls">
+      <button class="wbtn" id="winMin" aria-label="Свернуть" data-i18n-aria="win.min"></button>
+      <button class="wbtn" id="winMax" aria-label="Развернуть" data-i18n-aria="win.max"></button>
+      <button class="wbtn close" id="winClose" aria-label="Закрыть" data-i18n-aria="win.close"></button>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="page active" id="home">
+    <div class="home">
+      <header class="home-head">
+        <h1 class="home-greet"><span data-i18n="home.greet">С возвращением</span><span id="homeNameTail">, <span id="homeName">-</span></span></h1>
+        <p class="home-sub lead" data-i18n="dash.lead">Всё важное перед следующей сессией DayZ.</p>
+        <p class="note demo" id="homeDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+      </header>
+      <div class="home-overview">
+        <section class="home-hero" id="homeHero" aria-labelledby="scoreSub">
+          <div class="home-eyebrow eyebrow" data-i18n="dash.summary">Сводка настройки</div>
+          <div class="home-score-copy">
+            <div class="home-score-num"><span class="num" id="scoreVal">—</span><span class="home-score-of" id="homeScoreUnit" hidden data-i18n="dash.score.of">/100</span></div>
+          </div>
+          <div class="home-score-chart">
+            <div class="score-wrap" id="scoreWrap" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Шкала оценки от 0 до 100" data-i18n-aria="dash.scaleAria" aria-busy="true">
+              <div class="score-plot">
+                <div class="score-bars" id="scoreBars" aria-hidden="true"></div>
+                <div class="score-marker" id="scoreMarker" aria-hidden="true" hidden><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M6 0 12 8H0z" fill="currentColor"/></svg><span class="num" id="scoreMarkerVal"></span></div>
+              </div>
+              <div class="score-ticks num" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            </div>
+          </div>
+          <div class="home-score-details">
+            <h2 id="scoreSub" data-i18n="idx.checking">Проверяем систему…</h2>
+            <p class="home-description" id="homeDescription" role="status"></p>
+            <ul class="home-hw" id="homeHardware" hidden></ul>
+            <div class="home-hero-actions"><button class="bbtn" id="homeRefresh" data-i18n="dash.refresh">Проверить снова</button><button class="bbtn primary" id="homeReview" disabled data-i18n="dash.review">Посмотреть рекомендации</button></div>
+          </div>
+        </section>
+        <section class="home-categories" aria-labelledby="homeCategoriesTitle">
+          <div class="home-card-head"><h2 class="eyebrow" id="homeCategoriesTitle" data-i18n="dash.setupProfile">Профиль настройки</h2></div>
+          <div class="home-radar-stage"><svg id="homeRadar" class="home-radar" viewBox="30 20 180 180" role="img" aria-labelledby="homeRadarTitle homeRadarDesc"><title id="homeRadarTitle" data-i18n="dash.setupProfile">Профиль настройки</title><desc id="homeRadarDesc" data-i18n="dash.radarDescription">Доля применённых настроек в каждой категории.</desc><g id="homeRadarGrid"></g><polygon class="home-radar-area" id="homeRadarArea" points="120,110 120,110 120,110 120,110 120,110" hidden/><g id="homeRadarDots" aria-hidden="true"></g></svg><div class="home-radar-labels" id="homeRadarLabels"></div></div>
+        </section>
+      </div>
+      <section class="home-actions-section" aria-labelledby="homeActionsTitle"><h2 class="home-section-title eyebrow" id="homeActionsTitle" data-i18n="dash.quick">Быстрые действия</h2><div class="home-shortcuts">
+        <button class="home-shortcut" data-home-action="memory" aria-haspopup="dialog"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.5h20v2.6a1.1 1.1 0 0 0 0 2.2v2.7H2v-2.7a1.1 1.1 0 0 0 0-2.2z"/><path d="M4.2 9.6h2v3h-2zM7.6 9.6h2v3h-2zM11 9.6h2v3h-2zM14.4 9.6h2v3h-2zM17.8 9.6h2v3h-2z"/><path d="M3 15v2h8.4v-2M12.6 15v2H21v-2"/></svg></span><span class="home-shortcut-copy"><b data-i18n="dash.action.memory"></b><span id="homeActionHint-memory" data-i18n="dash.action.memoryHint"></span></span></button>
+        <button class="home-shortcut" data-home-action="clean" aria-haspopup="dialog"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span><span class="home-shortcut-copy"><b data-i18n="dash.action.clean"></b><span id="homeActionHint-clean" data-i18n="dash.action.cleanHint"></span></span></button>
+        <button class="home-shortcut" data-home-action="network" aria-haspopup="dialog"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0M12 20h.01"/></svg></span><span class="home-shortcut-copy"><b data-i18n="dash.action.network"></b><span id="homeActionHint-network" data-i18n="dash.action.networkHint"></span></span></button>
+        <button class="home-shortcut" data-home-action="diagnostics" aria-haspopup="dialog"><span class="home-shortcut-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 14v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="12" r="2"/></svg></span><span class="home-shortcut-copy"><b data-i18n="dash.action.diagnostics"></b><span id="homeActionHint-diagnostics" data-i18n="dash.action.diagnosticsHint"></span></span></button>
+      </div></section>
+      <section class="home-metrics-section" aria-labelledby="homeMetricsTitle"><h2 class="home-section-title eyebrow" id="homeMetricsTitle" data-i18n="dash.system">Система сейчас</h2><div class="home-metrics">
+        <section class="home-metric" id="homeMetric-cpu"><header><h3><span class="home-metric-ic" data-icon="chip" aria-hidden="true"></span><span data-i18n="dash.cpu"></span></h3><div class="home-metric-value num" id="homeValue-cpu">—</div></header><svg class="home-sparkline" id="homeSpark-cpu" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"></svg><p class="home-spark-wait" id="homeWait-cpu" hidden data-i18n="dash.chartWait"></p><p class="home-metric-detail" id="homeDetail-cpu" data-i18n="common.loading">загрузка…</p></section>
+        <section class="home-metric" id="homeMetric-gpu"><header><h3><span class="home-metric-ic" data-icon="screen" aria-hidden="true"></span><span data-i18n="dash.gpu"></span></h3><div class="home-metric-value num" id="homeValue-gpu">—</div></header><svg class="home-sparkline" id="homeSpark-gpu" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"></svg><p class="home-spark-wait" id="homeWait-gpu" hidden data-i18n="dash.chartWait"></p><p class="home-metric-detail" id="homeDetail-gpu" data-i18n="common.loading">загрузка…</p></section>
+        <section class="home-metric" id="homeMetric-ram"><header><h3><span class="home-metric-ic" data-icon="memory" aria-hidden="true"></span><span data-i18n="dash.ram"></span></h3><div class="home-metric-value num" id="homeValue-ram">—</div></header><svg class="home-sparkline" id="homeSpark-ram" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"></svg><p class="home-spark-wait" id="homeWait-ram" hidden data-i18n="dash.chartWait"></p><p class="home-metric-detail" id="homeDetail-ram" data-i18n="common.loading">загрузка…</p></section>
+        <section class="home-metric" id="homeMetric-disk"><header><h3><span class="home-metric-ic" data-icon="disk" aria-hidden="true"></span><span data-i18n="dash.disk"></span></h3><div class="home-metric-value num" id="homeValue-disk">—</div></header><svg class="home-sparkline" id="homeSpark-disk" viewBox="0 0 240 58" preserveAspectRatio="none" aria-hidden="true"></svg><p class="home-spark-wait" id="homeWait-disk" hidden data-i18n="dash.chartWait"></p><p class="home-metric-detail" id="homeDetail-disk" data-i18n="common.loading">загрузка…</p></section>
+      </div></section>
+      <section class="home-session"><p id="homeLastSession" data-i18n="dash.noSessions">Последняя сессия - данных пока нет</p><button class="bbtn ghost bbtn--sm" data-home-action="sessions" data-i18n="dash.history">К истории сессий ↗</button></section>
+    </div>
+  </section>
+
+  <section class="page" id="graphics">
+    <div class="page-head"><h1 data-i18n="gfx.h1">Графика</h1><p class="lead" data-i18n="gfx.lead">Параметры графики DayZ. Изменения записываются в файлы профиля после «Применить», перед записью сохраняется резервная копия. Влияние на FPS проверяйте в «Статистике игры».</p></div>
+    <p class="note demo" id="gfxDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+    <div id="gfxList" aria-busy="true"><div class="card"><div class="row muted" data-i18n="common.loading">загрузка…</div></div></div>
+    <div class="action-bar" id="gfxBar">
+      <span class="action-bar-status" id="gfxSelInfo" role="status" aria-live="polite"></span>
+      <button type="button" class="bbtn ghost" id="gfxReset" data-i18n="gfx.reset">Значения DayZ по умолчанию</button>
+      <button type="button" class="bbtn" id="gfxCancel" disabled data-i18n="act.discard">Отменить изменения</button>
+      <button type="button" class="bbtn primary" id="gfxApply" disabled aria-describedby="gfxSelInfo" data-i18n="common.apply">Применить</button>
+    </div>
+  </section>
+
+
+
+<section class="page suite-page" id="network">
+    <div class="page-head"><div><h1 data-i18n="suite.network">Сеть</h1><p class="lead" data-i18n="suite.networkLead">Адаптеры, DNS и диагностика соединения.</p></div><button class="bbtn" id="suiteNetworkRefresh" data-i18n="common.refresh">Обновить</button></div>
+    <div class="suite-toolbar"><span id="suiteNetworkDemo"></span><label for="suiteAdapter" data-i18n="suite.adapter">Адаптер</label><select id="suiteAdapter"></select></div>
+    <nav id="networkMenu" class="suite-tabs"></nav>
+    <div class="suite-scroll" id="suiteNetworkContent" role="region" tabindex="0" data-i18n-aria="suite.network" aria-label="Сеть"></div>
+  </section>
+
+  <section class="page" id="maintenance">
+    <div class="page-head"><div><h1 data-i18n="nav.maintenance">Обслуживание</h1><p class="lead" data-i18n="maintenance.lead">Автозагрузка, питание и очистка в одном месте.</p></div></div>
+    <div class="navigation-layout opt-layout maintenance-layout"><aside class="opt-side"><nav class="opt-side-nav" id="maintenanceSide"></nav></aside><div class="opt-main" id="maintenanceContent">
+    <div class="opt-section" id="optStartupView" style="display:none">
+      <p class="lead" data-i18n="startup.lead">Программы, запускаемые при входе в Windows. Отключение ненужных уменьшает фоновую нагрузку.</p>
+      <div class="opt-scroll" id="startupList" role="region" tabindex="0" aria-label="Программы автозагрузки" data-i18n-aria="startup.list"><div class="card"><div class="row muted" data-i18n="common.loading">загрузка…</div></div></div>
+      <div class="draft-actions"><span id="startupStatus" class="hint" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" class="bbtn" id="startupRefresh" data-i18n="common.refresh">Обновить</button><button type="button" class="bbtn primary" id="startupApply" disabled data-i18n="common.apply">Применить</button></div>
+    </div>
+    <div class="opt-section" id="optPowerView" style="display:none">
+      <div class="opt-scroll" id="powerContent" role="region" tabindex="0" aria-label="Схемы и настройки питания" data-i18n-aria="power.content">
+      <div class="optblock-title" data-i18n="power.schemes">Ваши схемы</div>
+      <div id="powerSchemes"><div class="card"><div class="row muted" data-i18n="common.loading">загрузка…</div></div></div>
+      <div class="power-actions"><button type="button" class="bbtn" id="powerRefresh" data-i18n="common.refresh">Обновить</button><button type="button" class="bbtn primary" id="powerApply" disabled data-i18n="common.apply">Применить</button></div>
+      </div>
+    </div>
+    <div class="opt-section" id="statsMemoryView" style="display:none">
+      <div class="suite-toolbar"><h2 data-i18n="suite.ram">Оперативная память</h2></div>
+      <div id="suiteMemoryContent"></div>
+    </div>
+    <div class="opt-section" id="optCleanView" style="display:none">
+      <p class="note danger" data-i18n="suite.permanent">Удаление необратимо. Сначала просмотрите выбранные категории.</p>
+      <div class="opt-scroll" id="cleanList" role="region" tabindex="0" data-i18n-aria="clean.list" aria-label="Категории очистки"></div>
+      <div class="action-bar"><span class="action-bar-status" id="suiteCleanSelection" role="status" aria-live="polite"></span><button type="button" class="bbtn" id="suiteCleanScan" data-i18n="suite.scan">Сканировать</button><button type="button" class="bbtn danger" id="suiteCleanRun" disabled data-i18n="suite.cleanSelected">Очистить выбранное</button></div>
+    </div>
+    <div class="opt-section" id="optAppsView" style="display:none">
+      <div class="suite-toolbar"><input id="suiteAppsSearch" type="search" data-i18n-ph="suite.searchApps" data-i18n-aria="suite.searchApps" placeholder="Поиск приложений"><button class="bbtn" id="suiteAppsRefresh" data-i18n="common.refresh">Обновить</button><button class="bbtn" id="suiteOpenApps" data-i18n="suite.manageApps">Управление в Windows</button></div>
+      <div class="opt-scroll" id="suiteAppsList" role="region" tabindex="0" data-i18n-aria="suite.apps" aria-label="Приложения"></div>
+    </div>
+    </div></div>
+  </section>
+
+  <section class="page" id="optim">
+    <p class="note demo" id="optimDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+    <div class="opt-zones">
+      <aside class="opt-side">
+        <nav class="opt-side-nav" id="optSide" aria-label="Оптимизация" data-i18n-aria="opt.sideTitle"></nav>
+      </aside>
+      <div class="opt-center" role="region" aria-label="Настройки Windows" data-i18n-aria="opt.list">
+        <section class="opt-presets-panel" aria-label="Наборы настроек" data-i18n-aria="opt.preset.aria">
+          <div class="opt-preset-segments" id="optPresetSegments" role="group" aria-label="Наборы настроек" data-i18n-aria="opt.preset.aria"></div>
+        </section>
+        <div class="opt-tweaks" id="winTweaks" aria-label="Настройки Windows" data-i18n-aria="opt.list"><div class="card"><div class="row muted" data-i18n="common.loading">загрузка…</div></div></div>
+      </div>
+      <div class="opt-actions-column">
+      <aside class="opt-apply-panel" id="optPanel" aria-label="Применение настроек" data-i18n-aria="opt.panel.aria">
+        <section class="opt-panel-summary" aria-busy="true" id="optSummary">
+          <h3 class="eyebrow" data-i18n="opt.panel.summary">Сводка</h3>
+          <b class="num" id="optSummaryApplied">-</b>
+          <span class="num" id="optUnknownCount" hidden></span>
+          <div class="opt-pending-counts" id="optPendingCounts" aria-live="polite" aria-atomic="true" hidden>
+            <div class="opt-pending-count" id="optWillApply" hidden><span class="opt-pending-dot opt-pending-apply" aria-hidden="true"></span><span id="optWillApplyText"></span></div>
+            <div class="opt-pending-count" id="optWillRevert" hidden><span class="opt-pending-dot opt-pending-revert" aria-hidden="true"></span><span id="optWillRevertText"></span></div>
+          </div>
+        </section>
+        <div class="opt-panel-actions">
+          <button type="button" class="bbtn" id="optCancel" disabled data-i18n="act.discard">Отменить изменения</button>
+          <button type="button" class="bbtn primary" id="btnApplyTweaks" disabled data-i18n="common.apply">Применить</button>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="binds">
+    <div class="page-head"><h1 data-i18n="binds.h1">Управление</h1><p class="lead" data-i18n="binds.lead">Раскладка управления DayZ. Нажмите клавишу на схеме, чтобы переназначить действие.</p></div>
+    <p class="note demo" id="bindsDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+    <div class="bstage">
+      <div class="bpanel">
+        <div class="btoolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="bindSearch" type="search" autocomplete="off" placeholder="Поиск по названию" data-i18n-ph="binds.search" data-i18n-aria="binds.search" aria-label="Поиск по названию"><button type="button" class="search-clear" id="bindSearchClear" hidden data-i18n-aria="search.clear" aria-label="Очистить поиск">×</button></div>
+          <select class="bsel" id="bindProfile" aria-label="Набор биндов" data-i18n-aria="binds.setLabel"></select>
+          <button type="button" class="bbtn ghost-min" id="bExport" title="Экспорт в файл" data-i18n="binds.export" data-i18n-title="binds.exportTitle">Экспорт</button>
+          <button type="button" class="bbtn ghost-min" id="bImport" title="Импорт из файла" data-i18n="binds.import" data-i18n-title="binds.importTitle">Импорт</button>
+          <input type="file" id="bFile" accept=".json" hidden />
+        </div>
+        <div class="kbwrap" id="keyboard"></div>
+      </div>
+    </div>
+    <input type="hidden" id="bindScope" value="core" />
+    <div id="assignHint" class="note assign-hint" hidden></div>
+    <div id="binds-list" aria-busy="true"><div class="muted" data-i18n="common.loading">загрузка…</div></div>
+    <div class="action-bar" id="bindsBar">
+      <span class="action-bar-status" id="bindsStatus" role="status" aria-live="polite"></span>
+      <button type="button" class="bbtn danger" id="bResetVanilla" title="Сбросить управление на стандартное DayZ" data-i18n="binds.resetVanilla" data-i18n-title="binds.resetVanillaTitle">Сброс на стандартные</button>
+      <button type="button" class="bbtn" id="bCancel" disabled data-i18n="act.discard">Отменить изменения</button>
+      <button type="button" class="bbtn primary" id="bSave" disabled aria-describedby="bindsStatus" data-i18n="binds.save">Сохранить</button>
+    </div>
+  </section>
+
+  <section class="page" id="stats">
+    <div class="page-head"><h1 id="statsTitle" data-i18n="nav.monitor">Мониторинг</h1><p class="lead" data-i18n="stats.monitorLead">Нагрузка процессора, видеокарты, памяти и дисков в реальном времени.</p></div>
+    <div class="navigation-layout opt-layout">
+      <aside class="opt-side">
+        <nav class="opt-side-nav" id="statsSide" aria-label="Мониторинг" data-i18n-aria="nav.monitor"></nav>
+      </aside>
+      <div class="opt-main" role="region" aria-labelledby="statsTitle">
+        <div id="statsMonitorView">
+          <p class="note demo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+          <h2 data-i18n="stats.sysState">Состояние системы</h2>
+          <div class="sysline muted" id="sysLine"></div>
+          <div id="monitor"><div class="note" data-i18n="stats.readingSensors">чтение датчиков…</div></div>
+        </div>
+        <div id="statsProcessesView" style="display:none"><div id="suiteProcessList" tabindex="-1"></div></div>
+        <div id="statsFrametimeView" style="display:none">
+          <p class="note demo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+          <div class="card" id="fpsCard"></div>
+          <div id="fpsExtra"></div>
+        </div>
+        <div id="statsSessionsView" style="display:none">
+          <p class="note demo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+          <div class="sysline muted" id="sessionsSummary"></div>
+          <div id="sessionsList"><div class="note" data-i18n="common.loading">загрузка…</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="log">
+    <div class="page-head log-head">
+      <div class="lh-text"><h1 data-i18n="log.h1">Журнал действий</h1><p class="lead" data-i18n="log.lead">История изменений, которые вносило приложение.</p></div>
+      <button type="button" class="bbtn danger" id="logClear" data-i18n="log.clear">Очистить журнал</button>
+    </div>
+    <p class="note demo" id="logDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+    <div class="filterbar" id="logFilter" role="group" aria-label="Фильтр журнала" data-i18n-aria="log.filterAria"></div>
+    <div id="logList"><div class="card"><div class="row muted" data-i18n="common.loading">загрузка…</div></div></div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="page-head page-head--row"><div><h1 data-i18n="profile.h1">Профиль</h1><p class="lead" data-i18n="profile.lead">Данные игрового профиля DayZ.</p></div><button type="button" class="bbtn" id="profileRefresh" data-i18n="common.refresh">Обновить</button></div>
+    <p class="note demo" id="profileDemo" data-demo-note hidden><svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><span data-i18n="demo.note">Демонстрационные данные — не результаты вашей системы</span></p>
+    <div class="tiles" id="profileTiles"></div>
+    <div class="card" id="profileCard"><div class="row muted" data-i18n="common.loading">загрузка…</div></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="page-head"><h1 data-i18n="settings.h1">Настройки</h1><p class="lead" data-i18n="settings.lead">Параметры приложения.</p></div>
+<div class="navigation-layout suite-settings-layout"><nav id="settingsMenu" class="suite-side"></nav><div class="suite-settings-panes">
+<div data-settings-pane="general"><section class="settings-card settings-general" aria-labelledby="settingsGeneralTitle">
+        <div class="settings-option-copy"><h2 id="settingsGeneralTitle" data-i18n="settings.autostartShort">Запуск с Windows</h2><p data-i18n="settings.autostartCompact">При входе в систему</p></div>
+        <div class="sw" id="autostartSw" data-i18n-aria="settings.autostart"></div>
+      </section><article class="suite-card"><h2 id="suiteLanguageTitle" data-i18n="lang.aria">Язык интерфейса</h2><div class="seg suite-theme-options" role="group" aria-labelledby="suiteLanguageTitle"><button type="button" class="segbtn" id="suiteLanguageRu" aria-pressed="false">Русский</button><button type="button" class="segbtn" id="suiteLanguageEn" aria-pressed="false">English</button></div></article></div>
+<div data-settings-pane="appearance" hidden><article class="suite-card"><h2 id="suiteThemeTitle" data-i18n="suite.theme">Тема</h2><div class="seg suite-theme-options" role="group" aria-labelledby="suiteThemeTitle"><button type="button" class="segbtn" data-suite-theme="dark" aria-pressed="false" data-i18n="suite.dark">Тёмная</button><button type="button" class="segbtn" data-suite-theme="light" aria-pressed="false" data-i18n="suite.light">Светлая</button><button type="button" class="segbtn" data-suite-theme="system" aria-pressed="false" data-i18n="suite.systemTheme">Системная</button></div></article></div>
+<div data-settings-pane="safety" hidden><p class="note" data-i18n="suite.safetyNote">Откат доступен для сохранённых исходных настроек. Удалённые файлы очистки снимками твиков не восстанавливаются.</p><section class="settings-card settings-recovery" aria-labelledby="settingsRecoveryTitle">
+        <header class="settings-card-head"><span class="settings-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg></span><h2 id="settingsRecoveryTitle" data-i18n="settings.restorePoints">Точки восстановления Windows</h2></header>
+        <p class="settings-recovery-hint" data-i18n="settings.restoreHint">Снимки системы, к которым можно откатиться средствами Windows</p>
+        <button class="bbtn" id="openSysRestore" data-i18n="settings.restoreBtn">Восстановление системы</button>
+        <div id="backupList" class="settings-backups" aria-label="Точки восстановления" data-i18n-aria="backup.list"><div class="muted" data-i18n="common.loading">загрузка…</div></div>
+        <nav class="backup-pagination" id="backupPager" aria-label="Страницы точек восстановления" data-i18n-aria="backup.pages" hidden>
+          <button class="iconbtn" type="button" id="backupPrev" data-i18n-title="backup.prev" title="Предыдущая страница" aria-label="Предыдущая страница"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <span id="backupPageInfo" role="status" aria-live="polite"></span>
+          <button class="iconbtn" type="button" id="backupNext" data-i18n-title="backup.next" title="Следующая страница" aria-label="Следующая страница"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        </nav>
+      </section><section class="settings-card settings-logs" aria-labelledby="settingsLogsTitle">
+        <div class="settings-option-copy"><h2 id="settingsLogsTitle" data-i18n="settings.report">Отчёт о действиях</h2><p data-i18n="settings.logsCompact">Действия и ошибки приложения</p></div>
+        <button class="bbtn" id="openLogs" data-i18n="settings.logsBtn">Логи</button>
+      </section></div>
+<div data-settings-pane="about" hidden><article class="suite-card"><h2>DayZ Tweaker</h2><p id="suiteAppVersion"></p><p data-i18n="suite.aboutText">Настройки Windows и DayZ, диагностика и обслуживание. Прирост FPS оценивается только измерениями.</p></article><section class="settings-card settings-community" aria-labelledby="settingsCommunityTitle">
+        <header class="settings-card-head"><h2 id="settingsCommunityTitle" data-i18n="settings.discordHint">Техподдержка и сообщество</h2></header>
+        <a href="https://discord.gg/dayztweaker" target="_blank" rel="noopener noreferrer" class="settings-discord-link">
+          <span>discord.gg/dayztweaker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </section></div></div></div>
+  </section>
+
+  </main>
+</div>
+
+<script src="i18n.js?v=20261117-process-layout"></script>
+<script src="menu.config.js?v=20261117-sidebar-language"></script>
+<script src="navigation-menu.js?v=20261114-iter2"></script>
+<script src="navigation-boot.js?v=20261114-nav2"></script>
+<script src="home-dashboard.js?v=20261114-home8"></script>
+<script src="optimization-dashboard.js?v=20261115-opt3"></script>
+<script src="maintenance-ui.js?v=20261117-ram-live"></script>
+<script src="suite-model.js?v=20261114-iter2"></script>
+<script src="dropdown.js?v=20261114-iter2"></script>
+<script src="suite-ui.js?v=20261117-process-layout"></script>
+<script src="quick-actions.js?v=20261116-quick-memory-trim"></script>
+<script src="app.js?v=20261117-process-layout"></script>
+<script src="navigation-app.js?v=20261117-proc"></script>
+<script src="navigation-indicator.js?v=20261116-category-motion"></script>
+</body>
+</html>

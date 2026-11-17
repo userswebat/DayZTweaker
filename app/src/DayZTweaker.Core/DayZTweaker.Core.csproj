@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Pure domain models + interfaces + helpers: no Windows-desktop deps, so
+         it can target base net10.0 and be unit-tested without the desktop SDK. -->
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

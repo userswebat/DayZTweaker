@@ -1,0 +1,52 @@
+<Window x:Class="DayZTweaker.App.FpsOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DayZ FPS"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        ShowActivated="False"
+        SizeToContent="WidthAndHeight"
+        IsHitTestVisible="False"
+        UseLayoutRounding="True">
+
+    <!-- Clean translucent pill: the game shows through a soft dark tint (no
+         acrylic hack, which renders as an ugly flat block over a game). The
+         transparent Margin leaves room for the soft drop shadow so it reads as
+         a floating chip rather than a heavy box. -->
+    <Border x:Name="Glass"
+            Margin="6"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            CornerRadius="9"
+            Padding="9,3"
+            Background="#8A14181F"
+            BorderBrush="#26FFFFFF"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="6" ShadowDepth="0" Opacity="0.45"/>
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="FpsText"
+                       Text="--"
+                       Foreground="White"
+                       FontFamily="Consolas, 'Segoe UI'"
+                       FontSize="16"
+                       FontWeight="SemiBold">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="3" ShadowDepth="0" Opacity="0.8"/>
+                </TextBlock.Effect>
+            </TextBlock>
+            <TextBlock Text="FPS"
+                       Foreground="#B0FFFFFF"
+                       FontFamily="Segoe UI"
+                       FontSize="9"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Bottom"
+                       Margin="4,0,0,3"/>
+        </StackPanel>
+    </Border>
+</Window>

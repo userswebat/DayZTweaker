@@ -1,0 +1,99 @@
+/* Бинды: только общие токены из app.css (ui-spec.md, раздел 1).
+   Исключение по типографике (1.7): подписи клавиш 10px - клавиатура масштабируется
+   transform, текст дублируется в списке биндов. */
+#binds{color:var(--text)}
+#binds :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Раздел 12.4: прокручивается страница целиком; панель действий липкая внизу */
+#binds h1{font-size:var(--fs-2xl);margin:0 0 var(--sp-4);font-weight:600;letter-spacing:-.015em}
+
+/* Схема клавиатуры и мыши в панели; действия раздела - в общей зоне действий (.action-bar) */
+#binds .bstage{display:flex;gap:var(--sp-12);align-items:stretch;margin-bottom:var(--sp-12)}
+#binds .bpanel{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:var(--sp-16);flex:1 1 auto;min-width:0;
+  backdrop-filter:var(--blur-1);-webkit-backdrop-filter:var(--blur-1)}
+#binds .btoolbar{display:flex;gap:var(--sp-8);align-items:center;margin-bottom:var(--sp-16);flex-wrap:wrap}
+/* Тулбар: поиск, набор (выпадающий список), Экспорт, Импорт; набор уходит вправо */
+#binds .btoolbar .dd{margin-left:auto;min-width:200px;max-width:260px}
+#binds .btoolbar .search{flex:1 1 200px;max-width:320px;min-width:160px}
+
+#binds .bbtn.on{border-color:var(--accent-line);background:var(--accent-weak);color:var(--accent-text)}
+
+#binds .bpills{display:flex;flex-wrap:wrap;gap:var(--sp-8);align-items:center;margin:var(--sp-16) 0}
+#binds .bpill{display:inline-flex;align-items:center;gap:var(--sp-8);background:var(--surface-2);border:1px solid var(--line);
+  color:var(--muted);border-radius:var(--r-sm);padding:var(--sp-8) var(--sp-12);font-size:var(--fs-sm);font-weight:600;cursor:pointer;
+  transition:color var(--dur-1),border-color var(--dur-1),background var(--dur-1)}
+#binds .bpill:hover{color:var(--text);border-color:var(--line-strong)}
+#binds .bpill.on{color:var(--accent-text);border-color:var(--accent-line);background:var(--accent-weak)}
+#binds .bpill svg{width:16px;height:16px}
+#binds .bpill.ghost-min{background:transparent;border-color:transparent;color:var(--muted);font-weight:600;padding:var(--sp-8) var(--sp-12)}
+#binds .bpill.ghost-min:hover{background:var(--surface-2);color:var(--text)}
+#binds .bpills .spacer{flex:1 1 20px}
+
+#binds .kbwrap{overflow:hidden}
+#binds .kbwrap .kb{transform-origin:top left}
+#binds .kb{display:flex;flex-direction:column;gap:var(--sp-4);width:max-content}
+#binds .kbbody{display:flex;gap:var(--sp-16);align-items:flex-start}
+#binds .kbcol{display:flex;flex-direction:column;gap:var(--sp-4)}
+#binds .krow{display:flex;gap:var(--sp-4)}
+#binds .key{min-width:22px;height:28px;padding:0 var(--sp-4);border-radius:var(--r-xs);background:var(--surface-2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--muted);flex:none;
+  cursor:pointer;transition:background var(--dur-1),color var(--dur-1),border-color var(--dur-1)}
+#binds .key.bound{background:var(--surface-3);color:var(--text);border-color:var(--line)}
+#binds .key.wide{min-width:38px}#binds .key.xwide{min-width:54px}#binds .key.space{min-width:132px}
+#binds .key.gap{min-width:8px;background:transparent;border:0;pointer-events:none}
+#binds .key.sp{background:transparent;border:0;pointer-events:none}
+#binds .key.hot{background:var(--switch-on);color:var(--switch-thumb);border-color:var(--switch-on)}
+#binds .key:hover,#binds .key.bound:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-strong)}
+#binds .key.armed{box-shadow:0 0 0 2px var(--focus) inset}
+#binds .knum{display:grid;grid-template-columns:repeat(4,28px);grid-auto-rows:28px;gap:var(--sp-4);flex:none}
+#binds .knum .key{min-width:0;width:100%;height:100%}
+#binds .navcol .key{width:28px;min-width:28px;padding:0}
+#binds .kmouse{flex:none;display:flex;align-items:center;justify-content:center;align-self:center;padding:0 var(--sp-16)}
+#binds .kmouse .mouse-wrap{position:relative;height:156px;aspect-ratio:1601/2985}
+#binds .kmouse .ml-body{position:absolute;left:0;top:0;width:100%;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+#binds .kmouse .mbtn{position:absolute;background-repeat:no-repeat;background-size:100% 100%;background-position:center;
+  cursor:pointer;-webkit-user-drag:none;transition:filter var(--dur-1)}
+#binds .kmouse .mbtn.bound{filter:brightness(1.18)}
+#binds .kmouse .mbtn:hover{filter:brightness(1.7)}
+#binds .kmouse .mbtn.hot{filter:brightness(1.9)}
+#binds .kmouse .mbtn.armed{animation:mpulse .9s ease-in-out infinite}
+@keyframes mpulse{0%,100%{filter:brightness(1.25)}50%{filter:brightness(1.95)}}
+#binds .kmouse .mb-lkm  {left:10.556%; top:4.188%;  width:38.788%; height:42.579%; background-image:url(mouse/lkm.svg)}
+#binds .kmouse .mb-pkm  {left:51.788%; top:4.188%;  width:38.788%; height:42.579%; background-image:url(mouse/pkm.svg)}
+#binds .kmouse .mb-sidea{left:1.832%;  top:27.829%; width:5.934%;  height:10.063%; background-image:url(mouse/side-a.svg)}
+#binds .kmouse .mb-sideb{left:2.201%;  top:41.184%; width:6.121%;  height:9.886%;  background-image:url(mouse/side-b.svg)}
+#binds .kmouse .mb-wheel{left:45.695%; top:15.800%; width:9.869%;  height:14.673%; background-image:url(mouse/wheel.svg)}
+
+#binds .bind{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-16) var(--sp-6);border-top:1px solid var(--line-soft);cursor:pointer}
+#binds .bind:first-child{border-top:0}
+#binds .bind:hover{background:var(--surface-2)}
+#binds .bind.assigning{background:var(--draft-weak)}
+#binds .bind.is-changed{box-shadow:inset 2px 0 0 var(--draft)}
+#binds .bind .nm .status{margin-left:var(--sp-8);vertical-align:1px}
+#binds .bind .nm{flex:1;font-weight:600;font-size:var(--fs-lg)}
+#binds .bind .slots{display:flex;align-items:center;gap:var(--sp-6);margin-right:9%}
+#binds .chip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--sp-4) var(--sp-12);font-size:var(--fs-sm);
+  font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;color:var(--text)}
+#binds .chip.empty{color:var(--muted);border-style:dashed}
+#binds .chip .ev{color:var(--muted);font-weight:400;font-size:var(--fs-xs);margin-left:var(--sp-4);text-transform:none;letter-spacing:0}
+#binds .plus{color:var(--muted);font-weight:600;font-size:var(--fs-sm)}
+#binds #binds-list{overflow:visible;flex:none;min-height:0;padding-bottom:var(--sp-16)}
+#binds .action-bar{position:sticky;bottom:0;z-index:3;background:var(--surface-solid);border-top:1px solid var(--line-soft)}
+
+#binds .note{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--sp-12);
+  color:var(--muted);font-size:var(--fs-md)}
+
+.kbtip{position:fixed;z-index:9998;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out);
+  background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--shadow-2);
+  padding:var(--sp-8) var(--sp-12);max-width:230px;font-size:var(--fs-sm);color:var(--text);line-height:1.35}
+.kbtip.show{opacity:1;transform:none}
+.kbtip .kt-h{font-size:var(--fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin-bottom:var(--sp-2)}
+.kbtip .kt-b{font-weight:600}
+.kbtip .kt-b.free{font-weight:400;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){
+  #binds .kmouse .mbtn.armed{animation:none;filter:brightness(1.6)}
+  .kbtip{transition:opacity var(--dur-1);transform:none}
+}

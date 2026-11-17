@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/DayZTweaker.App/wwwroot/app.css"
+        ],
+        "createdAt": "2026-11-15T08:54:58.107Z",
+        "reason": "false positive: L454 — галочка (checkmark) внутри квадратного переключателя из двух border под 45°, не полоса-акцент; квадратные переключатели по требованию пользователя"
+      }
+    ]
+  }
+}
