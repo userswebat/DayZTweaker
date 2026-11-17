@@ -1,7 +1,7 @@
 # DayZ Tweaker
 
 Приложение для настройки Windows 10/11 x64 и DayZ. Версия в проекте: `0.1.2`.
-Оболочка — WPF на .NET 10; интерфейс — локальные HTML/CSS/JavaScript в WebView2.
+Оболочка WPF на .NET 10; интерфейс локальные HTML/CSS/JavaScript в WebView2.
 JavaScript вызывает C# через `JsBridge`; C# работает с реестром, системными API,
 PowerShell и утилитами Windows.
 
