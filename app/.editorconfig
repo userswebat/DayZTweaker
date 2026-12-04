@@ -43,6 +43,21 @@ csharp_using_directive_placement = outside_namespace:warning
 # Unused usings and members: flag as suggestions (not build-breaking).
 dotnet_diagnostic.IDE0005.severity = suggestion
 
+# ---- Analyzer severities -------------------------------------------------
+# Ignored TryParse / Win32 / HRESULT results are exactly the kind of silent
+# failure the app must avoid, and the codebase is clean of them — enforce it.
+dotnet_diagnostic.CA1806.severity = error
+
+# CA2020 (IntPtr cast overflow behaviour) stays a warning: the affinity/handle
+# casts are deliberate 64-bit bit reinterpretations on an x64-only target where
+# no data is lost. They are wrapped in `unchecked` to document that intent.
+dotnet_diagnostic.CA2020.severity = warning
+
+# Valuable but bulk cleanups: kept visible as warnings, not yet build-breaking.
+# Tracked as a follow-up (CA1305 culture-specific formatting, CA1822 statics).
+dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1822.severity = warning
+
 # Naming: interfaces start with I, private fields _camelCase.
 dotnet_naming_rule.interfaces_start_with_i.severity = suggestion
 dotnet_naming_rule.interfaces_start_with_i.symbols = interface_symbol

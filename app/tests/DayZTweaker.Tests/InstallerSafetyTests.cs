@@ -1,3 +1,7 @@
+// The installer project is outside the solution and absent on a clean checkout
+// (e.g. CI). These tests compile only when it is present on disk; the test
+// project defines HAS_INSTALLER in that case.
+#if HAS_INSTALLER
 using DTweaker.Setup.Core;
 using Xunit;
 
@@ -76,3 +80,5 @@ public sealed class InstallerSafetyTests : IDisposable
         Directory.Delete(_root, true);
     }
 }
+
+#endif

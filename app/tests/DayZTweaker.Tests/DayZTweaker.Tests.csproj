@@ -8,6 +8,14 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
+  <!-- The installer lives outside the solution and is not tracked in git. On a
+       clean checkout (e.g. CI) it is absent, so its reference and the installer
+       test compile in only when the project is actually present on disk. -->
+  <PropertyGroup Condition="Exists('..\..\installer\DTweaker.Setup.Core\DTweaker.Setup.Core.csproj')">
+    <HasInstaller>true</HasInstaller>
+    <DefineConstants>$(DefineConstants);HAS_INSTALLER</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />
@@ -15,7 +23,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\installer\DTweaker.Setup.Core\DTweaker.Setup.Core.csproj" />
+    <ProjectReference Include="..\..\installer\DTweaker.Setup.Core\DTweaker.Setup.Core.csproj"
+                      Condition="'$(HasInstaller)' == 'true'" />
     <ProjectReference Include="..\..\src\DayZTweaker.Core\DayZTweaker.Core.csproj" />
     <ProjectReference Include="..\..\src\DayZTweaker.Steam\DayZTweaker.Steam.csproj" />
     <ProjectReference Include="..\..\src\DayZTweaker.Optimization\DayZTweaker.Optimization.csproj" />

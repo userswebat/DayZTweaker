@@ -1,3 +1,6 @@
+// Compiles only when the (out-of-solution, untracked) installer project is
+// present on disk; the test project defines HAS_INSTALLER in that case.
+#if HAS_INSTALLER
 using System.Text;
 using DTweaker.Setup.Core;
 using Xunit;
@@ -43,3 +46,5 @@ public sealed class SetupWizardTests
         Assert.False(InstallerAutostart.IsOwned("\"C:\\Other\\DayZTweaker.exe\"",exe));
     }
 }
+
+#endif

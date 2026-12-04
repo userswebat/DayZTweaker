@@ -18,6 +18,6 @@ public static class DayZProcess
     public static IntPtr AllCoresMask()
     {
         int n = Math.Min(Environment.ProcessorCount, 64);
-        return (IntPtr)(long)(n >= 64 ? ~0UL : (((ulong)1 << n) - 1));
+        return unchecked((IntPtr)(long)(n >= 64 ? ~0UL : (((ulong)1 << n) - 1)));
     }
 }

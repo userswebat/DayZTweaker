@@ -65,7 +65,7 @@ public partial class MainWindow : Window
             if (_hwnd != IntPtr.Zero)
             {
                 int pref = DWMWCP_ROUND;
-                DwmSetWindowAttribute(_hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int));
+                _ = DwmSetWindowAttribute(_hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int));
                 HwndSource.FromHwnd(_hwnd)?.AddHook(WndProc);
                 AddTrayIcon();
             }
