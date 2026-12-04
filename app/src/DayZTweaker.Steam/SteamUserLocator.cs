@@ -31,7 +31,7 @@ public sealed class SteamUserLocator
                 return m.Success ? m.Groups[1].Value : "";
             }
 
-            long.TryParse(Field("Timestamp"), out var ts);
+            _ = long.TryParse(Field("Timestamp"), out var ts);
             users.Add(new SteamUser(
                 SteamId64: id,
                 PersonaName: Field("PersonaName"),

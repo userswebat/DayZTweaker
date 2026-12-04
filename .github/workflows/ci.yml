@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build & test
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore
+        run: dotnet restore DayZTweaker.slnx
+
+      # No -warnaserror: correctness rules (CA2020, CA1806) are already error-level
+      # in .editorconfig, while bulk style rules stay warnings. See app/.editorconfig.
+      - name: Build
+        run: dotnet build DayZTweaker.slnx -c Release --no-restore
+
+      - name: Test (C#)
+        run: dotnet test tests/DayZTweaker.Tests/DayZTweaker.Tests.csproj -c Release --no-build
+
+      # bash (available on windows runners) expands the glob; `node --test <dir>`
+      # does not auto-discover these files on all Node versions.
+      - name: Test (frontend)
+        shell: bash
+        run: node --test tests/frontend/*.test.cjs

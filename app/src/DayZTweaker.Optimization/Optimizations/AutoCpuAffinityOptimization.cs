@@ -34,7 +34,7 @@ public sealed class AutoCpuAffinityOptimization : IOptimization
         int live = 0;
         foreach (var p in DayZProcess.GetRunning())
         {
-            try { p.ProcessorAffinity = (IntPtr)(long)plan.Mask; live++; }
+            try { p.ProcessorAffinity = unchecked((IntPtr)(long)plan.Mask); live++; }
             catch (Exception ex) { Log.Error(ex, "AutoCpuAffinity.ApplyLive"); }
         }
 
@@ -61,7 +61,7 @@ public sealed class AutoCpuAffinityOptimization : IOptimization
     // Вызывается фоновым вотчером в момент старта DayZ.
     public static void ApplyTo(Process p)
     {
-        try { p.ProcessorAffinity = (IntPtr)(long)CpuTopology.Recommend().Mask; }
+        try { p.ProcessorAffinity = unchecked((IntPtr)(long)CpuTopology.Recommend().Mask); }
         catch (Exception ex) { Log.Error(ex, "AutoCpuAffinity.Watcher"); }
     }
 }

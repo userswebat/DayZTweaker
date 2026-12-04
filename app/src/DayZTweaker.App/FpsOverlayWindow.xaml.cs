@@ -127,7 +127,7 @@ public partial class FpsOverlayWindow : Window
     {
         var ex = GetWindowLong(hwnd, GWL_EXSTYLE);
         ex |= WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
-        SetWindowLong(hwnd, GWL_EXSTYLE, ex);
+        _ = SetWindowLong(hwnd, GWL_EXSTYLE, ex);
     }
 
     private const int GWL_EXSTYLE = -20;
